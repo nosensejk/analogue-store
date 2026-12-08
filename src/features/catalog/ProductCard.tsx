@@ -1,9 +1,10 @@
-import { ShoppingBag, Disc3, Check } from "lucide-react";
+import { ShoppingBag, Disc3, Check, Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Product } from "../../types";
 import { useCartStore } from "../../store/useCartStore";
 import { formatPrice } from "../../utils/format";
 import { cn } from "../../utils/cn";
+import { useWishlistStore } from "../../store/useWishlistStore";
 
 interface ProductCardProps {
   product: Product;
@@ -16,6 +17,11 @@ export function ProductCard({ product }: ProductCardProps) {
   const isInCart = items.some((item) => item.product.id === product.id);
   const isOutOfStock = product.stock <= 0;
   const isVinyl = product.category === "vinyl";
+
+  const toggleWishlist = useWishlistStore((state) => state.toggleItem);
+  const isFavorite = useWishlistStore((state) =>
+    state.items.includes(product.id),
+  );
 
   return (
     <div className="group flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white hover:border-zinc-300 hover:shadow-md p-4 transition-all duration-300 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-700 dark:hover:bg-zinc-900">
@@ -65,6 +71,26 @@ export function ProductCard({ product }: ProductCardProps) {
                   </span>
                 )}
               </div>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  toggleWishlist(product.id);
+                }}
+                aria-label={
+                  isFavorite ? "Удалить из избранного" : "Добавить в избранное"
+                }
+                className={cn(
+                  "absolute top-2.5 right-2.5 z-20 flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md transition-all active:scale-90 cursor-pointer",
+                  isFavorite
+                    ? "bg-rose-500 text-white shadow-md"
+                    : "bg-zinc-950/60 text-zinc-200 hover:bg-zinc-950/80",
+                )}
+              >
+                <Heart
+                  className={cn("h-4 w-4", isFavorite && "fill-current")}
+                />
+              </button>
             </div>
           </div>
         </Link>

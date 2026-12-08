@@ -1,14 +1,16 @@
 import { Link } from "react-router-dom";
-import { Disc3, ShoppingBag, Sun, Moon, Package } from "lucide-react";
+import { Disc3, ShoppingBag, Sun, Moon, Package, Heart } from "lucide-react";
 import { useCartStore } from "../store/useCartStore";
 import { useThemeStore } from "../store/useThemeStore";
 import { useOrdersStore } from "../store/useOrdersStore";
+import { useWishlistStore } from "../store/useWishlistStore";
 
 export function Navbar() {
   const openCart = useCartStore((state) => state.openCart);
   const totalItems = useCartStore((state) => state.getTotalItems());
   const { theme, toggleTheme } = useThemeStore();
   const ordersCount = useOrdersStore((state) => state.orders.length);
+  const wishlistCount = useWishlistStore((state) => state.items.length);
 
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/80 backdrop-blur-md transition-colors dark:border-zinc-800/80 dark:bg-zinc-950/80">
@@ -41,6 +43,18 @@ export function Navbar() {
             {ordersCount > 0 && (
               <span className="rounded-full bg-zinc-200 px-1.5 py-0.5 text-xs font-semibold text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200">
                 {ordersCount}
+              </span>
+            )}
+          </Link>
+          <Link
+            to="/wishlist"
+            className="flex items-center gap-1.5 text-sm font-medium text-zinc-600 transition-colors hover:text-amber-600 dark:text-zinc-300 dark:hover:text-amber-400"
+          >
+            <Heart className="h-4 w-4 sm:hidden" />
+            <span className="hidden sm:inline">Избранное</span>
+            {wishlistCount > 0 && (
+              <span className="rounded-full bg-rose-500/15 px-1.5 py-0.5 text-xs font-semibold text-rose-600 dark:text-rose-400">
+                {wishlistCount}
               </span>
             )}
           </Link>
